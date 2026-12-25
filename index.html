@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capy Helper: tool tự chơi Chiến Thú Hỗn Chiến</title>
+<meta name="description" content="Capy Helper tự bắn bóng, chơi mini game, đi map, săn vàng, câu cá, đua bè, bắn zobo trong Chiến Thú Hỗn Chiến. Có bản cho Windows và điện thoại Android, dùng miễn phí.">
+<meta name="theme-color" content="#231f40">
+<link rel="canonical" href="https://capyhelper.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://capyhelper.github.io/">
+<meta property="og:title" content="Capy Helper: cứ chill đi, để Capy lo!"><meta property="og:description" content="Capy Helper tự bắn bóng, chơi mini game, đi map, săn vàng, câu cá, đua bè, bắn zobo trong Chiến Thú Hỗn Chiến. Có bản cho Windows và điện thoại Android, dùng miễn phí.">
+<meta property="og:image" content="https://capyhelper.github.io/anh/favicon.png">
+<link rel="icon" href="anh/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Màu lấy đúng từ tool: macro_tool/ui/theme.py và ui/game.py */
+:root{color-scheme:light;--nen:#6448ce;--nen2:#775ce0;--ben:#231f40;--the:#fbfaff;--ink:#161128;--chu:#1b1530;--phu:#5d5480;--vach:#cfc6ec;--nhat:#d9d0ff;--vang:#ffd64a;--toi:#302d52;
+  --day:"Segoe UI Black","Be Vietnam Pro","Arial Black",sans-serif;--thuong:"Segoe UI","Be Vietnam Pro",system-ui,sans-serif;
+  --bong:linear-gradient(115deg,transparent 12%,rgba(255,255,255,.17) 12% 30%,transparent 30% 62%,rgba(255,255,255,.17) 62% 71%,transparent 71%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:98px;background:var(--nen)}
+body{margin:0;background:var(--nen);color:#fff;font:16px/1.5 var(--thuong);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+:focus-visible{outline:4px solid var(--vang);outline-offset:3px}
+
+/* chữ đậm viền đen */
+.v{font-family:var(--day);font-weight:900;color:#fff;-webkit-text-stroke:var(--s,5px) var(--ink);paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.2px}
+/* chữ vàng chuyển màu: lớp viền nằm dưới, lớp màu nằm trên */
+.g{position:relative;isolation:isolate;font-family:var(--day);font-weight:900;display:inline-block}
+.g::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:var(--s,12px) var(--ink);color:var(--ink);transform:translateY(.05em)}
+.g>span{background:linear-gradient(#fff39a 18%,#ffba1e 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* khối nổi */
+.k{--a:#fbfaff;--b:#fbfaff;--c:#968eba;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(var(--a),var(--b));box-shadow:inset 0 -7px 0 var(--c);padding-bottom:7px}
+.luc{--a:#96e83e;--b:#58be1e;--c:#2d7814}.vang{--a:#ffe04a;--b:#fab816;--c:#b26c06}.cam{--a:#ffa83c;--b:#f05460;--c:#8a1a54}
+.lam{--a:#60c4fa;--b:#2a8ee8;--c:#1252a0}.do{--a:#ff7e86;--b:#e83a54;--c:#961634}.toi{--a:#46426e;--b:#302d52;--c:#1c1936}
+.xam{--a:#ece8f8;--b:#c4bedc;--c:#78709c}.tim{--a:#8c74ee;--b:#6f54d8;--c:#45309c}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:7px 20px 12px;border:3px solid var(--ink);border-radius:14px;cursor:pointer;text-decoration:none;
+  background:var(--bong),linear-gradient(var(--a),var(--b));box-shadow:inset 0 -6px 0 var(--c),inset 0 3px 0 rgba(255,255,255,.45);transition:transform .08s,filter .15s}
+.nut:hover{filter:brightness(1.07)}.nut:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--c),inset 0 3px 0 rgba(255,255,255,.45)}
+.nut[disabled]{cursor:default;filter:saturate(.4) opacity(.75)}
+.to{min-height:66px;padding:10px 26px 16px;border-radius:18px;font-size:21px}
+
+/* nền chấm bi */
+.cham{position:relative;isolation:isolate;overflow:hidden;background:var(--bong),linear-gradient(var(--a),var(--b));box-shadow:inset 0 -7px 0 var(--c),inset 0 3px 0 rgba(255,255,255,.4)}
+.cham::before{content:"";position:absolute;inset:0 0 7px;z-index:-1;background:radial-gradient(circle,rgba(22,17,40,.17) 32%,transparent 36%) 0 0/13px 13px,radial-gradient(circle,rgba(22,17,40,.17) 32%,transparent 36%) 6.5px 6.5px/13px 13px;
+  -webkit-mask:linear-gradient(transparent 15%,#000);mask:linear-gradient(transparent 15%,#000)}
+
+/* nhãn FREE / PRO */
+.nhan{display:inline-block;font:900 13px/1 var(--day);padding:4px 9px 5px;border:2.5px solid var(--ink);border-radius:8px;color:#fff;-webkit-text-stroke:3px #16508a;paint-order:stroke fill;background:linear-gradient(#8fe0ff,#3aa8ee);vertical-align:middle}
+.nhan.p{-webkit-text-stroke-color:#5a2c9c;background:linear-gradient(100deg,#b06cf6,#c19ffd 22%,#88b9fe 42%,#5de5f5 60%,#fdf3a0 80%,#fb9cff);position:relative;overflow:hidden}
+.nhan.p::after{content:"";position:absolute;inset:-6px auto -6px -30px;width:14px;background:rgba(255,255,255,.8);transform:skewX(-24deg);animation:loe 3.4s infinite}
+@keyframes loe{0%{transform:translateX(0) skewX(-24deg)}30%,100%{transform:translateX(130px) skewX(-24deg)}}
+
+/* dải băng tiêu đề: tấm trước cao 54px, hai đuôi lùi ra sau có nếp gập */
+.bang{position:relative;display:inline-block;margin:0 33px 10px;height:54px;--a:#ff7e86;--b:#e83a54;--c:#961634;--d:#c42643;--e:#5f0b20}
+.bang.x{--a:#60c4fa;--b:#2a8ee8;--c:#1252a0;--d:#1f74c8;--e:#0a3266}.bang.l{--a:#96e83e;--b:#58be1e;--c:#2d7814;--d:#44991a;--e:#1a4c0a}.bang.y{--a:#ffe04a;--b:#fab816;--c:#b26c06;--d:#d99208;--e:#714203}
+.bang h2{position:relative;z-index:1;height:54px;display:flex;align-items:center;font-size:clamp(23px,2.4vw,28px);line-height:1;padding:0 26px 5px;white-space:nowrap;border:3px solid var(--ink);border-radius:9px;background:var(--bong),linear-gradient(var(--a),var(--b));box-shadow:inset 0 -5px 0 var(--c),inset 0 3px 0 rgba(255,255,255,.4)}
+.bang svg{position:absolute;top:0;left:-33px;width:52px;height:68px;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.bang svg:last-child{left:auto;right:-33px;transform:scaleX(-1)}
+
+/* thanh menu ngang */
+.dau{position:sticky;top:0;z-index:5;background:var(--ben);border-bottom:3px solid var(--ink)}
+.dau>div{max-width:1240px;margin:0 auto;padding:9px clamp(16px,2.2vw,30px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dau nav{display:flex;gap:8px}.dau .nut{display:none}
+.hieu{display:flex;align-items:center;gap:12px;text-decoration:none}.hieu img{width:58px}
+.hieu .g{font-size:27px;line-height:1;--s:7px}.hieu .v{display:block;font-size:18px;line-height:1.15;--s:4px}
+.mu{display:flex;align-items:center;gap:7px;min-height:50px;padding:2px 14px 7px 9px;white-space:nowrap;text-decoration:none;font-size:17px;border:3px solid var(--ink);border-radius:13px;background:var(--bong),linear-gradient(var(--a),var(--b));box-shadow:inset 0 -5px 0 var(--c),inset 0 2px 0 rgba(255,255,255,.32)}
+.mu img{width:38px;margin:-3px 0}.mu:hover{filter:brightness(1.14)}.mu.v{--s:4px}
+main{max-width:1240px;width:100%;margin:0 auto;padding:18px clamp(16px,2.2vw,30px) 40px;display:grid;gap:clamp(46px,6vw,74px)}
+section{display:grid;gap:20px;justify-items:start}section>*{width:100%}section>.bang{width:auto}
+.day{display:none}
+
+/* trang chủ */
+.chao{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding:clamp(22px,3vw,40px) clamp(18px,3vw,42px) clamp(28px,3.4vw,46px);min-height:min(62vh,500px);border-radius:24px}
+h1{font-size:clamp(min(46px,11.8vw),5.6vw,80px);line-height:1.2}h1 .g{white-space:pre;--s:clamp(10px,1.2vw,16px)}
+.chao h1{margin-bottom:22px}
+.tai{display:flex;flex-wrap:wrap;gap:12px}.chao .to{padding-inline:20px;font-size:clamp(17px,1.45vw,20px);gap:9px}.tai svg,.may h3 svg{fill:#fff}.tai svg{width:25px;height:25px;flex:none;filter:drop-shadow(0 2px 0 var(--ink))}
+.bay{position:relative;align-self:end;height:clamp(250px,29vw,390px);margin-bottom:-10px}
+.bay b{position:absolute;bottom:0;animation:nhun 3.2s ease-in-out infinite}
+.bay b:nth-child(1){width:37%;left:-1%;bottom:47%;animation-delay:-1.1s}.bay b:nth-child(2){width:38%;right:-3%;bottom:45%;animation-delay:-2.2s}
+.bay b:nth-child(3){width:36%;left:-4%;bottom:0;animation-delay:-.5s}.bay b:nth-child(4){width:36%;right:-5%;bottom:0;animation-delay:-1.7s}
+.bay b:nth-child(5){width:58%;left:21%;bottom:2%}
+@keyframes nhun{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+.buoc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.buoc .k{overflow:hidden;color:var(--chu);text-align:center;position:relative}
+.buoc .cham{height:132px;border-bottom:3px solid var(--ink);display:grid;place-items:center;box-shadow:inset 0 3px 0 rgba(255,255,255,.4)}.buoc .cham img{height:122px}
+.buoc em{position:absolute;left:10px;top:9px;z-index:1;width:42px;height:42px;display:grid;place-items:center;font-style:normal;font-size:20px;border:3px solid var(--ink);border-radius:50%;background:linear-gradient(#ff7e86,#d92d4b);--s:4px}
+.buoc h3{font:900 21px/1.2 var(--day);margin:12px 12px 3px}.buoc p{color:var(--phu);font-weight:600;padding:0 14px 13px}
+
+/* tính năng */
+.luoi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.luoi .k{color:var(--chu);overflow:hidden;display:flex;flex-direction:column}
+.luoi .cham{height:128px;border-bottom:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.4);display:grid;place-items:center}
+.luoi .cham img{height:124px;transition:transform .2s}.luoi .k:hover .cham img{transform:rotate(-6deg) scale(1.07)}
+.luoi .nhan{position:absolute;right:9px;top:9px}
+.luoi h3{font:900 19px/1.2 var(--day);margin:12px 13px 4px}.luoi p{color:var(--phu);margin:0 13px 13px;line-height:1.4;font-size:15.5px}
+@media(max-width:1060px){.ba{grid-template-columns:1fr!important;gap:20px}.ba .goi{padding-inline:24px}.ba .goi.nam{margin-top:14px}}
+@media(max-width:920px){.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* tải về */
+.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.may{padding:20px 22px 28px;border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.may h3{font-size:clamp(25px,2.5vw,32px);line-height:1.15;--s:6px}.may>img{width:clamp(108px,13vw,168px);grid-row:span 2}
+.may ul{font-weight:700;align-self:start}.may li{padding:3px 0 3px 28px;position:relative;text-shadow:0 1px 0 rgba(22,17,40,.55)}
+.may li::before,.goi li::before{content:"";position:absolute;left:3px;top:10px;width:15px;height:8px;border:solid currentColor;border-width:0 0 4px 4px;transform:rotate(-47deg)}
+.may .nut{grid-column:1/-1;margin-top:14px}
+
+/* bảng giá */
+.goi{color:var(--chu);padding:20px 24px 28px;border-radius:22px;display:flex;flex-direction:column}
+.goi header{display:flex;justify-content:space-between;align-items:center;gap:8px}.goi header img{width:112px;margin:-6px 0}
+.goi h3{font:900 29px/1.2 var(--day);display:flex;align-items:center;gap:10px}.goi .gia{font:900 clamp(32px,3.4vw,42px)/1.15 var(--day)}.goi small{font:600 17px var(--thuong);color:var(--phu)}
+.goi ul{border-top:2px solid var(--vach);margin:10px 0 18px;padding-top:9px;flex:1}.goi li{position:relative;padding:5px 0 5px 30px}.goi li::before{border-color:#2a8f1c;top:12px}
+.goi.pro{--c:#fab816;border-color:var(--ink);outline:5px solid var(--vang);outline-offset:-1px}.goi.pro li:not(:first-child){font-weight:700;color:#a03a08}
+
+.ba .may>img{width:112px;margin-right:-8px}.ba .may ul{font-size:15.5px}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.may h3{display:flex;align-items:center;gap:10px}.may h3 svg,#mac h2 svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 0 var(--ink))}
+.goi{position:relative}.goi h3{white-space:nowrap}.goi .cu{font-size:18px;min-height:34px;display:flex;align-items:center;gap:10px;margin-top:4px;color:var(--phu);font-weight:700}.goi s{text-decoration-thickness:3px;text-decoration-color:#e83a54}
+.sale{font-size:15px;line-height:1;padding:5px 9px 7px;--s:3px;border:2.5px solid var(--ink);border-radius:8px;background:linear-gradient(#ff7e86,#e02c48);transform:rotate(-4deg);white-space:nowrap}
+.goi .phu{color:var(--phu);font-weight:600}.goi .gia{white-space:nowrap}.ba .goi header img{width:92px;align-self:flex-end}.ba .goi{padding-inline:20px}
+.ngan{flex-direction:row;align-items:center;gap:6px 16px;--c:#2a8ee8!important;outline-color:#60c4fa!important}.ngan>img{width:104px;flex:none}.ngan>div{flex:1}.ngan h3{font-size:25px}.ngan .gia{font-size:34px}.ngan .nut{flex:none}
+@media(max-width:1060px){.doi{grid-template-columns:1fr;gap:20px}}@media(max-width:560px){.ngan{flex-wrap:wrap}.ngan>img{width:84px}.ngan .nut{width:100%;margin-top:8px}}@media(max-width:350px){.ngan{column-gap:10px}.ngan>img{width:58px}.ngan h3{font-size:22px}.ngan .gia{font-size:29px}}
+.nam{--c:#58be1e!important;outline-color:#96e83e!important}
+.nhat{position:absolute;top:-21px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px;padding:5px 14px 8px;--s:3.5px;border:3px solid var(--ink);border-radius:10px;background:linear-gradient(#96e83e,#58be1e)}
+/* bảng hướng dẫn Mac */
+#mac{color:var(--chu);width:min(680px,calc(100vw - 24px));max-width:none;max-height:min(88vh,820px);max-height:min(88dvh,820px);padding:0 0 7px;overflow:hidden;border-radius:22px}#mac[open]{display:flex;flex-direction:column}
+#mac::backdrop{background:rgba(22,17,40,.72)}
+#mac .tren{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 12px 20px;background:var(--bong),linear-gradient(#8c74ee,#6f54d8);border-bottom:3px solid var(--ink)}
+#mac h2{font-size:25px;display:flex;align-items:center;gap:10px;--s:6px}#mac svg{fill:#fff}#mac .tren .nut{padding:4px 0 9px;width:48px}
+#mac .ruot{overflow-y:auto;padding:16px 20px 18px;overscroll-behavior:contain}#mac .can{background:#e6e0f8;border:2px solid var(--vach);border-radius:12px;padding:9px 13px;margin-top:12px}
+#mac ol{list-style:none;counter-reset:b;margin:14px 0 0;padding:0}#mac li{counter-increment:b;position:relative;padding:11px 0 13px 54px;border-top:2px solid var(--vach)}
+#mac li::before{content:counter(b);position:absolute;left:0;top:11px;width:40px;height:40px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:linear-gradient(#ffe04a,#fab816);font:900 18px/1 var(--day)}
+#mac h3{font:900 18px/1.3 var(--day)}#mac li p{color:var(--phu)}#mac li .nut{margin-top:9px;font-size:16px}#mac li svg{width:22px;height:22px}
+
+/* hỏi đáp */
+.hoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+details{color:var(--chu);padding:0 18px 7px}summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;min-height:56px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--nen);border-width:0 5px 5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}details p{color:var(--phu);padding:0 0 14px}
+.ket{display:flex;align-items:center;gap:clamp(12px,3vw,34px);padding:20px clamp(18px,3vw,38px) 28px;border-radius:24px}.ket>img{width:clamp(110px,15vw,190px)}
+.ket h2,.chao p{text-wrap:balance}.ket h2{font-size:clamp(26px,3.4vw,42px);line-height:1.15;--s:7px;margin-bottom:16px}
+footer{color:var(--nhat);font-size:15px;border-top:3px solid var(--nen2);padding-top:18px}
+
+/* máy tính bảng và điện thoại: thanh trên + thanh nút đáy như trong game */
+@media(max-width:1020px){
+  .dau nav{display:none}html{scroll-padding-top:84px}main{padding-bottom:118px}
+  .dau>div{padding-block:7px}.dau .hieu{gap:9px}.dau .hieu img{width:50px}.dau .hieu .g{font-size:22px}.dau .hieu .v{font-size:15px}.dau .nut{display:inline-flex;font-size:16px;padding-inline:16px}
+  .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:fixed;z-index:5;inset:auto 0 0;background:var(--ben);border-top:3px solid var(--ink);padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))}
+  .day a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:68px;text-decoration:none;font-size:13px;line-height:1.1;padding:0 1px 9px;--s:3.5px;border:3px solid var(--ink);border-radius:13px;background:linear-gradient(var(--a),var(--b));box-shadow:inset 0 -5px 0 var(--c),inset 0 2px 0 rgba(255,255,255,.3)}
+  .day img{width:44px;margin:-2px 0 -3px}.day span{white-space:nowrap}.chao{min-height:0}}
+@media(max-width:440px){.day a{font-size:12px;letter-spacing:-.3px}.day{gap:4px;padding-inline:5px}}
+@media(max-width:720px){
+  .chao{grid-template-columns:1fr;padding-bottom:14px}.bay{height:min(74vw,320px);margin-top:16px;max-width:420px;width:100%;justify-self:center}
+  .hai,.hoi{grid-template-columns:1fr}.tai .nut{width:100%}
+  .buoc{gap:9px}.buoc .cham{height:92px}.buoc .cham img{height:88px}.buoc h3{font-size:16px;margin:8px 5px 3px}.buoc p{font-size:14px;line-height:1.3;padding:0 6px 10px}.buoc em{width:32px;height:32px;font-size:15px;left:5px;top:5px}
+  .luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.luoi .cham{height:104px}.luoi .cham img{height:100px}.luoi h3{font-size:17px;margin:9px 10px 3px}.luoi p{font-size:14.5px;margin:0 10px 10px}
+  .ket{flex-direction:column;text-align:center}.ket .tai{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-duoi" viewBox="0 0 52 68"><path fill="var(--d)" d="M2 13H36V66H2L14 39.5Z"/><path fill="var(--e)" d="M36 66V50H52Z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M2 2h9.4v9.4H2zM12.6 2H22v9.4h-9.4zM2 12.6h9.4V22H2zM12.6 12.6H22V22h-9.4z"/></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5M13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></symbol>
+  <symbol id="i-and" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1.5 18.5a10.5 10.5 0 0 1 21 0zM7.2 13a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm9.6 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/><path d="M5.6 5l2.7 4.6M18.4 5l-2.7 4.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+<header class="dau"><div>
+  <a class="hieu" href="#trang-chu"><img src="anh/moi/capy_logo.webp" alt="" width="272" height="272"><span><span class="g" data-t="CAPY"><span>CAPY</span></span><span class="v">HELPER</span></span></a>
+  <nav id="menu" aria-label="Menu"></nav>
+  <a class="nut luc v" style="--s:4px" href="#tai-ve">Tải về</a>
+</div></header>
+<main>
+  <section id="trang-chu" style="gap:14px">
+    <div class="k cham cam chao">
+      <div>
+        <h1><span class="g" data-t="CỨ CHILL ĐI&#10;ĐỂ CAPY LO!"><span>CỨ CHILL ĐI&#10;ĐỂ CAPY LO!</span></span></h1>
+        <div class="tai">
+          <a class="nut to luc v" data-tai="pc" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Setup.exe" download><svg aria-hidden="true"><use href="#i-win"/></svg>Windows</a>
+          <button class="nut to toi v" type="button" data-mac><svg aria-hidden="true"><use href="#i-mac"/></svg>Mac</button>
+          <a class="nut to lam v" data-tai="dt" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Android.apk" download><svg aria-hidden="true"><use href="#i-and"/></svg>Android</a>
+        </div>
+      </div>
+      <div class="bay" aria-hidden="true">
+        <b><img src="anh/moi/capy_kiem.webp" alt=""></b><b><img src="anh/moi/capy_vang.webp" alt=""></b><b><img src="anh/moi/capy_cau_ca.webp" alt=""></b><b><img src="anh/moi/capy_ong_nhom.webp" alt=""></b><b><img src="anh/moi/capy_chao.webp" alt=""></b>
+      </div>
+    </div>
+    <div class="buoc">
+      <div class="k"><em class="v">1</em><div class="cham lam"><img src="anh/moi/capy_dien_thoai.webp" alt=""></div><h3>Tải và cài</h3><p>Tạo tài khoản miễn phí</p></div>
+      <div class="k"><em class="v">2</em><div class="cham vang"><img src="anh/moi/capy_chi.webp" alt=""></div><h3>Chọn việc</h3><p>Bật công tắc cần dùng</p></div>
+      <div class="k"><em class="v">3</em><div class="cham luc"><img src="anh/moi/capy_bam_nut.webp" alt=""></div><h3>Bấm Bắt đầu</h3><p>Capy tự lo phần còn lại</p></div>
+    </div>
+  </section>
+
+  <section id="tinh-nang"><div class="bang"><svg aria-hidden="true"><use href="#i-duoi"/></svg><h2 class="v">Tính năng</h2><svg aria-hidden="true"><use href="#i-duoi"/></svg></div><div class="luoi" id="luoi"></div></section>
+
+  <section id="tai-ve"><div class="bang l"><svg aria-hidden="true"><use href="#i-duoi"/></svg><h2 class="v">Tải về</h2><svg aria-hidden="true"><use href="#i-duoi"/></svg></div>
+    <div class="ba">
+      <div class="k cham lam may"><h3 class="v"><svg aria-hidden="true"><use href="#i-win"/></svg>Windows</h3><img src="anh/moi/capy_bam_nut.webp" alt=""><ul><li>Windows 10, 11</li><li>BlueStacks, LDPlayer, MuMu, NoxPlayer, MEmu</li><li>Tự cập nhật mỗi lần mở</li></ul><a class="nut to luc v" data-tai="pc" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Setup.exe" download>Tải file .exe</a></div>
+      <div class="k cham tim may"><h3 class="v"><svg aria-hidden="true"><use href="#i-mac"/></svg>Mac</h3><img src="anh/moi/capy_sach.webp" alt=""><ul><li>Mac chip M1 trở lên</li><li>Chạy bản Android trên giả lập</li><li>Đang thử nghiệm</li></ul><button class="nut to luc v" type="button" data-mac>Xem cách cài</button></div>
+      <div class="k cham cam may"><h3 class="v"><svg aria-hidden="true"><use href="#i-and"/></svg>Android</h3><img src="anh/moi/capy_dien_thoai.webp" alt=""><ul><li>Android 8 trở lên</li><li>Bong bóng nổi ngay trong game</li><li>Không cần root</li></ul><a class="nut to luc v" data-tai="dt" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Android.apk" download>Tải file .apk</a></div>
+    </div>
+  </section>
+
+  <section id="bang-gia"><div class="bang y"><svg aria-hidden="true"><use href="#i-duoi"/></svg><h2 class="v">Bảng giá</h2><svg aria-hidden="true"><use href="#i-duoi"/></svg></div>
+    <div class="ba">
+      <div class="k goi"><header><div><h3>Free <span class="nhan">FREE</span></h3><p class="cu">&nbsp;</p><p class="gia">0đ</p><p class="phu">Dùng miễn phí mãi mãi</p></div><img src="anh/moi/capy_chao.webp" alt=""></header>
+        <ul><li>Tự bắn bóng, chơi mini game</li><li>Câu Cá, Đua Bè, Phiêu Lưu Cổ Vật</li><li>Săn Bắn Zobo</li><li>Đào Kho Báu: gợi ý ô nên đào</li><li>Tra cứu Tatari (bản Windows)</li></ul><a class="nut lam v" href="#tai-ve">Tải về dùng luôn</a></div>
+      <div class="k goi pro"><header><div><h3>Pro tháng <span class="nhan p">PRO</span></h3><p class="cu"><s>178.000đ</s> <span class="sale v">SALE 50%</span></p><p class="gia">89.000đ <small>/ tháng</small></p><p class="phu">Trả theo từng tháng</p></div><img src="anh/moi/capy_vang.webp" alt=""></header>
+        <ul><li>Mọi thứ của gói Free</li><li>Tự đi map, đánh boss, xếp đội tham khảo</li><li>Săn Vàng: vào Tổng Tấn Công, nhắn xin duyệt</li><li>Đào Kho Báu: tự đào cho cả đội</li><li>Dùng cùng lúc 1 máy tính và 1 điện thoại</li></ul><a class="nut vang v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
+      <div class="k goi pro nam"><b class="nhat v">TIẾT KIỆM NHẤT</b><header><div><h3>Pro năm <span class="nhan p">PRO</span></h3><p class="cu"><s>178.000đ</s> <span class="sale v">SALE 67%</span></p><p class="gia">59.000đ <small>/ tháng</small></p><p class="phu">Trả 708.000đ cho cả năm</p></div><img src="anh/moi/capy_cup.webp" alt=""></header>
+        <ul><li>Mọi thứ của gói Pro tháng</li><li>Tiết kiệm 360.000đ so với trả từng tháng</li><li>Chưa tới 2.000đ mỗi ngày</li><li>Trả một lần, dùng đủ 12 tháng</li></ul><a class="nut luc v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
+    </div>
+    <div class="hai doi">
+      <div class="k goi pro ngan"><img src="anh/moi/capy_dong_xu.webp" alt=""><div><h3>Pro ngày <span class="nhan p">PRO</span></h3><p class="gia">6.000đ <small>/ ngày</small></p><p class="phu">Mở hết Pro 24 giờ</p></div><a class="nut lam v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
+      <div class="k goi pro ngan"><img src="anh/moi/capy_mo_hop.webp" alt=""><div><h3>Pro tuần <span class="nhan p">PRO</span></h3><p class="cu"><s>45.000đ</s> <span class="sale v">SALE 36%</span></p><p class="gia">29.000đ <small>/ tuần</small></p><p class="phu">Mở hết Pro 7 ngày</p></div><a class="nut lam v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
+    </div>
+  </section>
+
+  <section id="hoi-dap"><div class="bang"><svg aria-hidden="true"><use href="#i-duoi"/></svg><h2 class="v">Hỏi đáp</h2><svg aria-hidden="true"><use href="#i-duoi"/></svg></div><div class="hoi" id="hoi"></div></section>
+
+  <div class="k cham cam ket"><img src="anh/moi/capy_cup.webp" alt=""><div><h2 class="v">Để Capy cày, bạn đi chơi!</h2><div class="tai"><a class="nut to luc v" data-tai="pc" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Setup.exe" download><svg aria-hidden="true"><use href="#i-win"/></svg>Windows</a><button class="nut to toi v" type="button" data-mac><svg aria-hidden="true"><use href="#i-mac"/></svg>Mac</button><a class="nut to lam v" data-tai="dt" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Android.apk" download><svg aria-hidden="true"><use href="#i-and"/></svg>Android</a></div></div></div>
+  <footer>© 2026 Capy Helper. Công cụ độc lập, không liên quan đến nhà phát hành game.</footer>
+</main>
+<dialog class="k" id="mac" aria-labelledby="mac-td">
+  <div class="tren"><h2 class="v" id="mac-td"><svg aria-hidden="true"><use href="#i-mac"/></svg>Cài trên Mac</h2><button class="nut do v" type="button" id="mac-dong" aria-label="Đóng">✕</button></div>
+  <div class="ruot">
+    <p>Mac dùng bản Android của Capy Helper, chạy trong giả lập <b>BlueStacks Air</b> (miễn phí).</p>
+    <p class="can"><b>Cần có:</b> Mac chip M1 trở lên, macOS 11 trở lên, RAM 8 GB. Mac chip Intel chưa dùng được.</p>
+    <ol>
+      <li><h3>Cài BlueStacks Air</h3><p>Tải từ trang chính thức, mở file .pkg rồi bấm Continue tới khi xong.</p><a class="nut lam v" href="https://www.bluestacks.com/mac" target="_blank" rel="noopener">Mở trang BlueStacks</a></li>
+      <li><h3>Cài game</h3><p>Mở BlueStacks Air, tìm Chiến Thú Hỗn Chiến trong cửa hàng, cài và đăng nhập game.</p></li>
+      <li><h3>Tải Capy Helper</h3><p>Tải file .apk này về máy Mac.</p><a class="nut luc v" data-tai="dt" href="https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Android.apk" download><svg aria-hidden="true"><use href="#i-and"/></svg>Tải file .apk</a></li>
+      <li><h3>Đưa vào giả lập</h3><p>Kéo file .apk thả vào cửa sổ BlueStacks Air, hoặc bấm Install APK rồi chọn file.</p></li>
+      <li><h3>Cấp 2 quyền</h3><p>Mở Capy Helper, đăng nhập, rồi bật “Hiện trên ứng dụng khác” và “Trợ năng” theo thẻ Cấp quyền.</p></li>
+      <li><h3>Chạy</h3><p>Bấm BẬT BONG BÓNG, vào game, bấm bong bóng Capy, chọn việc rồi bấm BẮT ĐẦU.</p></li>
+    </ol>
+    <p class="can">Cách này đang thử nghiệm, hãy dùng thử gói Free trước khi mua Pro. Chạy trên Mac được tính là 1 điện thoại.</p>
+  </div>
+</dialog>
+<nav class="day" id="day" aria-label="Menu dưới"></nav>
+
+<script>
+{
+// ĐỔI LINK TẢI Ở ĐÂY: để file cùng thư mục với trang thì giữ nguyên, để chỗ khác thì dán link vào.
+const TAI = {pc: "https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Setup.exe", dt: "https://github.com/capyhelper/capyhelper.github.io/releases/latest/download/CapyHelper-Android.apk"};
+const $ = s => document.querySelector(s), anh = t => `<img src="anh/moi/capy_${t}.webp" alt="" loading="lazy" width="272" height="272" style="object-fit:contain">`;
+const PRO = '<span class="nhan p">PRO</span>', FREE = '<span class="nhan">FREE</span>';
+document.querySelectorAll("[data-tai]").forEach(a => a.href = TAI[a.dataset.tai]);
+
+const MENU = [["trang-chu", "Trang chủ", "chao"], ["tinh-nang", "Tính năng", "pinball"], ["tai-ve", "Tải về", "bam_nut"], ["bang-gia", "Bảng giá", "cup"], ["hoi-dap", "Hỏi đáp", "sach"]];
+const nen = id => id == "tai-ve" ? "luc" : "toi";   // nút Tải về luôn màu xanh
+const muc = (lop, ds) => ds.map(([id, ten, h]) => `<a class="${lop} v ${nen(id)}" href="#${id}">${anh(h)}<span>${ten}</span></a>`).join("");
+$("#menu").innerHTML = muc("mu", MENU); $("#day").innerHTML = muc("", MENU);
+
+const VIEC = [
+  ["Bắn bóng", "pinball", "lam", 0, "Bắn Pinball theo hệ số bạn chọn."],
+  ["Mini game", "xep_banh", "cam", 0, "Xếp bánh, nhổ củ cải, cho ăn… trúng là tự chơi."],
+  ["Đi map", "kiem", "luc", 1, "Vượt ải, đánh boss, thua thì tự đổi đội hình."],
+  ["Săn Vàng", "vang", "vang", 1, "Có Tổng Tấn Công là vào, tự nhắn xin duyệt."],
+  ["Câu Cá", "cau_ca", "lam", 0, "Câu liên tục, kiếm mồi, nhận quà mốc."],
+  ["Đua Bè", "dua_be", "luc", 0, "Tự đua, chọn quà trên đường đi."],
+  ["Cổ Vật", "co_vat", "vang", 0, "Tự đi phiêu lưu và chọn đường."],
+  ["Bắn Zobo", "ong_nhom", "cam", 0, "Chọn con muốn bắn, tool tự ngắm. Có tìm phòng đồng đội."],
+  ["Kho Báu", "dao", "vang", 1, "Tự đào cho cả đội. Gói Free có gợi ý ô nên đào."],
+  ["Tra cứu Tatari", "sach", "lam", 0, "Xem nhanh thông tin Tatari trên bản Windows."]];
+$("#luoi").innerHTML = VIEC.map(([t, h, m, p, c]) => `<div class="k"><div class="cham ${m}">${anh(h)}${p ? PRO : FREE}</div><h3>${t}</h3><p>${c}</p></div>`).join("");
+
+const HOI = [
+  ["Tool hoạt động thế nào?", "Tool nhìn màn hình rồi bấm thay bạn. Tool không sửa game và không đọc dữ liệu hay bộ nhớ của game."],
+  ["Có bị khoá tài khoản game không?", "Đây là tool tự động nên luôn có rủi ro nhà phát hành khoá tài khoản. Bạn hãy cân nhắc và nên thử bằng tài khoản phụ trước."],
+  ["Windows báo “đã bảo vệ máy tính của bạn”?", "File cài chưa có chữ ký nhà phát hành nên có thể gặp. Bấm Thông tin thêm rồi chọn Vẫn chạy."],
+  ["Điện thoại không cho cài file .apk?", "Android sẽ hỏi quyền cài ứng dụng từ trình duyệt. Bật quyền đó rồi mở lại file. Lần đầu mở app cần cấp thêm quyền nổi trên màn hình và Trợ năng."],
+  ["Nâng cấp Pro bằng cách nào?", "Mở tool, vào Nâng cấp gói và quét mã QR chuyển khoản. Tiền vào là gói Pro tự mở."],
+  ["Có phải tải lại khi có bản mới không?", "Bản Windows tự cập nhật. Bản Android tự tải phần thay đổi, thỉnh thoảng có bản lớn thì app mời bạn bấm cài đè."],
+  ["Dùng Mac hay iPhone được không?", "Mac chip M1 trở lên chạy được bản Android qua giả lập, bấm nút Mac ở phần Tải về để xem cách cài. iPhone thì chưa."],
+  ["Gặp lỗi thì làm sao?", "Bấm Báo lỗi ngay trong tool, viết vài chữ mô tả. Nhật ký và ảnh lỗi sẽ được gửi kèm."]];
+$("#hoi").innerHTML = HOI.map(([h, d]) => `<details class="k"><summary>${h}</summary><p>${d}</p></details>`).join("");
+
+// ---- bảng hướng dẫn cài trên Mac
+const mac = $("#mac");
+document.querySelectorAll("[data-mac]").forEach(n => n.onclick = () => { mac.showModal(); $("#mac .ruot").scrollTop = 0; });
+$("#mac-dong").onclick = () => mac.close();
+mac.onclick = e => { if (e.target == mac) { const o = mac.getBoundingClientRect(); if (e.clientX < o.left || e.clientX > o.right || e.clientY < o.top || e.clientY > o.bottom) mac.close(); } };
+
+// ---- mục đang xem sáng vàng trên menu
+const phan = MENU.map(m => document.getElementById(m[0])), dongBo = () => {
+  const cuoi = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const i = cuoi ? phan.length - 1 : Math.max(0, phan.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .4));
+  document.querySelectorAll("#menu a,#day a").forEach(a => { const o = a.hash == "#" + MENU[i][0]; a.classList.toggle("vang", o); a.classList.toggle(nen(a.hash.slice(1)), !o); o ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+};
+addEventListener("scroll", dongBo, {passive: true}); addEventListener("resize", dongBo); dongBo();
+}
+</script>
+</body>
+</html>
