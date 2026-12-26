@@ -208,9 +208,9 @@ footer{color:var(--nhat);font-size:15px;border-top:3px solid var(--nen2);padding
   <section id="bang-gia"><div class="bang y"><svg aria-hidden="true"><use href="#i-duoi"/></svg><h2 class="v">Bảng giá</h2><svg aria-hidden="true"><use href="#i-duoi"/></svg></div>
     <div class="ba">
       <div class="k goi"><header><div><h3>Free <span class="nhan">FREE</span></h3><p class="cu">&nbsp;</p><p class="gia">0đ</p><p class="phu">Dùng miễn phí mãi mãi</p></div><img src="anh/moi/capy_chao.webp" alt=""></header>
-        <ul><li>Tự bắn bóng, chơi mini game</li><li>Câu Cá, Đua Bè, Phiêu Lưu Cổ Vật</li><li>Săn Bắn Zobo</li><li>Đào Kho Báu: gợi ý ô nên đào</li><li>Tra cứu Tatari (bản Windows)</li></ul><a class="nut lam v" href="#tai-ve">Tải về dùng luôn</a></div>
+        <ul><li>Tự bắn bóng, chơi mini game</li><li>Câu Cá, Đua Bè, Phiêu Lưu Cổ Vật</li><li>Săn Bắn Zobo</li><li>Nông Trại: tự bón phân (BETA)</li><li>Đào Kho Báu: gợi ý ô nên đào</li><li>Tra cứu Tatari (bản Windows)</li></ul><a class="nut lam v" href="#tai-ve">Tải về dùng luôn</a></div>
       <div class="k goi pro"><header><div><h3>Pro tháng <span class="nhan p">PRO</span></h3><p class="cu"><s>178.000đ</s> <span class="sale v">SALE 50%</span></p><p class="gia">89.000đ <small>/ tháng</small></p><p class="phu">Trả theo từng tháng</p></div><img src="anh/moi/capy_vang.webp" alt=""></header>
-        <ul><li>Mọi thứ của gói Free</li><li>Tự đi map, đánh boss, xếp đội tham khảo</li><li>Săn Vàng: vào Tổng Tấn Công, nhắn xin duyệt</li><li>Đào Kho Báu: tự đào cho cả đội</li><li>Xâm Lăng Zobo: tự ghép trận, tự đánh (BETA, bản Windows)</li><li>Dùng cùng lúc 1 máy tính và 1 điện thoại</li></ul><a class="nut vang v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
+        <ul><li>Mọi thứ của gói Free</li><li>Tự đi map, đánh boss, xếp đội tham khảo</li><li>Săn Vàng: vào Tổng Tấn Công, nhắn xin duyệt</li><li>Đào Kho Báu: tự đào cho cả đội</li><li>Xâm Lăng Zobo: tự ghép trận, tự đánh (BETA, bản Windows)</li><li>Nông Trại: tự mượn Tatari bằng UID (BETA)</li><li>Dùng cùng lúc 1 máy tính và 1 điện thoại</li></ul><a class="nut vang v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
       <div class="k goi pro nam"><b class="nhat v">TIẾT KIỆM NHẤT</b><header><div><h3>Pro năm <span class="nhan p">PRO</span></h3><p class="cu"><s>178.000đ</s> <span class="sale v">SALE 67%</span></p><p class="gia">59.000đ <small>/ tháng</small></p><p class="phu">Trả 708.000đ cho cả năm</p></div><img src="anh/moi/capy_cup.webp" alt=""></header>
         <ul><li>Mọi thứ của gói Pro tháng</li><li>Tiết kiệm 360.000đ so với trả từng tháng</li><li>Chưa tới 2.000đ mỗi ngày</li><li>Trả một lần, dùng đủ 12 tháng</li></ul><a class="nut luc v" href="#tai-ve">Tải về rồi nâng cấp</a></div>
     </div>
@@ -265,6 +265,7 @@ const VIEC = [
   ["Đua Bè", "dua_be", "luc", 0, "Tự đua, chọn quà trên đường đi."],
   ["Cổ Vật", "co_vat", "vang", 0, "Tự đi phiêu lưu và chọn đường."],
   ["Bắn Zobo", "ban_zobo", "cam", 0, "Chọn con muốn bắn, tool tự ngắm. Có tìm phòng đồng đội."],
+  ["Nông Trại", "tuoi_cay", "luc", 0, "Tự bón phân cho cây buff cao nhất. Gói Pro tự mượn Tatari bằng UID. Đang BETA."],
   ["Kho Báu", "dao", "vang", 1, "Tự đào cho cả đội. Gói Free có gợi ý ô nên đào."],
   ["Xâm Lăng Zobo", "xam_lang", "luc", 1, "Tự ghép đồng đội, tự đánh hết lượt. Đang BETA trên bản Windows."]];
 $("#luoi").innerHTML = VIEC.map(([t, h, m, p, c]) => `<div class="k"><div class="cham ${m}">${anh(h)}${p ? PRO : FREE}</div><h3>${t}</h3><p>${c}</p></div>`).join("");
